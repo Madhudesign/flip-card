@@ -1,0 +1,140 @@
+*ADD THE FOLLOWING IN index.html FILE AT THE BOTOM WITHIN THE BODY TAG*
+
+<button id="gameLauncher" class="game-launcher" type="button" aria-label="Open card flip game">
+    🎅
+</button>
+
+<div id="gameModal" class="game-modal" hidden>
+    <div class="game-modal-content" role="dialog" aria-modal="true" aria-label="Santa Gift Run">
+        <button id="closeGameModal" class="game-modal-close" type="button" aria-label="Close game">✕</button>
+        <iframe id="gameFrame" src="card.html" title="Card flip" allow="autoplay"></iframe>
+    </div>
+</div>
+
+  <script>
+        const launcher = document.getElementById("gameLauncher");
+        const modal = document.getElementById("gameModal");
+        const closeBtn = document.getElementById("closeGameModal");
+        const gameFrame = document.getElementById("gameFrame");
+
+        launcher.addEventListener("click", () => {
+            modal.hidden = false;
+        });
+
+        function closeModal() {
+            modal.hidden = true;
+            gameFrame.src = gameFrame.src; // Optional: resets game on close
+        }
+
+        closeBtn.addEventListener("click", closeModal);
+
+        modal.addEventListener("click", (event) => {
+            if (event.target === modal) closeModal();
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && !modal.hidden) closeModal();
+        });
+    </script>
+
+
+*ADD THE FOLLOWING IN index.css FILE *
+
+html {
+    overflow-x: clip;
+}
+
+.game-launcher {
+    position: fixed;
+    right: 70px;
+    bottom: 60px;
+    z-index: 9999;
+    width: 80px;
+    height: 80px;
+    border: 2px solid #80e9e0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ed4058, #bd263f);
+    font-size: 28px;
+    display: grid;
+    cursor:pointer;
+    place-items: center; 
+    box-shadow: 0 0 18px rgba(128, 233, 224, 0.7), 0 8px 20px rgba(0, 0, 0, 0.45);
+    animation: launcherPulse 2.4s ease-in-out infinite;
+    transition: filter 0.2s ease;
+}
+
+.game-launcher:hover {
+    transform: scale(1.08);
+    filter: brightness(1.1);
+}
+
+@keyframes launcherPulse {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 0 16px rgba(128, 233, 224, 0.65), 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+    50% {
+        transform: translateY(-4px) scale(1.05);
+        box-shadow: 0 0 28px rgba(128, 233, 224, 0.95), 0 12px 26px rgba(0, 0, 0, 0.5);
+    }
+}
+
+.game-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(8, 13, 37, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+.game-modal[hidden] {
+    display: none;
+}
+
+.game-modal-content {
+    position: relative;
+    width: min(100%, 900px);
+    aspect-ratio: 70/300;
+    max-height: 90vh;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #080d25;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+}
+
+.game-modal-content iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #080d25;
+}
+
+.game-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    background: rgba(18, 26, 61, 0.85);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .game-launcher {
+        right: 14px;
+        bottom: 14px;
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+}
